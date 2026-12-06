@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kisah Cinta Kita — Our Love Story</title>
+    
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS Variables & Animations -->
+    <style>
+        /* Theme Variables */
+        :root, [data-theme="rose"] {
+            --bg-main: #FFF9F7;
+            --bg-card: #FFFFFF;
+            --bg-soft: #FCEEF0;
+            --accent: #D96B78;
+            --accent-hover: #C25562;
+            --accent-light: rgba(217, 107, 120, 0.14);
+            --text-main: #2D2426;
+            --text-muted: #6E5D61;
+            --border-color: rgba(217, 107, 120, 0.22);
+            --shadow-color: rgba(217, 107, 120, 0.12);
+            --hero-grad-1: #FFF9F7;
+            --hero-grad-2: #FCE8EC;
+        }
+
+        [data-theme="midnight"] {
+            --bg-main: #12131F;
+            --bg-card: #1B1D2E;
+            --bg-soft: #24273D;
+            --accent: #E2859B;
+            --accent-hover: #F09CB0;
+            --accent-light: rgba(226, 133, 155, 0.18);
+            --text-main: #F4EFEA;
+            --text-muted: #A9A6B8;
+            --border-color: rgba(226, 133, 155, 0.25);
+            --shadow-color: rgba(0, 0, 0, 0.35);
+            --hero-grad-1: #12131F;
+            --hero-grad-2: #221B35;
+        }
+
+        [data-theme="sunset"] {
+            --bg-main: #FFF8F2;
+            --bg-card: #FFFFFF;
+            --bg-soft: #FDECE0;
+            --accent: #D97742;
+            --accent-hover: #C0622F;
+            --accent-light: rgba(217, 119, 66, 0.15);
+            --text-main: #2E221B;
+            --text-muted: #755E50;
+            --border-color: rgba(217, 119, 66, 0.25);
+            --shadow-color: rgba(217, 119, 66, 0.14);
+            --hero-grad-1: #FFF8F2;
+            --hero-grad-2: #FBE4D2;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            transition: background-color 0.4s ease, color 0.4s ease;
+            overflow-x: hidden;
+        }
+
+        .theme-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 12px 32px -8px var(--shadow-color);
+            transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.3s ease;
+        }
+
+        .theme-soft {
+            background-color: var(--bg-soft);
+            transition: background-color 0.4s ease;
+        }
+
+        .theme-accent-bg {
+            background-color: var(--accent);
+            color: #FFFFFF;
+            transition: background-color 0.25s ease, transform 0.2s ease;
+        }
+
+        .theme-accent-bg:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .theme-accent-text {
+            color: var(--accent);
+        }
+
+        .theme-muted-text {
+            color: var(--text-muted);
+        }
+
+        .theme-border {
+            border-color: var(--border-color);
+        }
+
+        .hero-gradient {
+            background: radial-gradient(circle at top right, var(--hero-grad-2), var(--hero-grad-1) 65%);
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Floating Particles Animation */
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.55;
+            }
+            85% {
+                opacity: 0.45;
+            }
+            100% {
+                transform: translateY(-10vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp linear infinite;
+            z-index: 1;
+        }
+
+        /* Polaroid Card Tilt */
+        .polaroid-card {
+            background: #FFFFFF;
+            color: #2D2426;
+            padding: 12px 12px 24px 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.12);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .polaroid-card:nth-child(odd) {
+            transform: rotate(-1.5deg);
+        }
+        .polaroid-card:nth-child(even) {
+            transform: rotate(1.5deg);
+        }
+        .polaroid-card:hover {
+            transform: rotate(0deg) translateY(-6px) scale(1.02);
+            box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+
+        /* Envelope Card Hover Effect */
+        .envelope-card {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .envelope-card:hover {
+            transform: translateY(-5px);
+        }
+        .envelope-flap {
+            clip-path: polygon(0 0, 50% 60%, 100% 0);
+            transition: transform 0.4s ease;
+            transform-origin: top;
+        }
+        .envelope-card:hover .envelope-flap {
+            transform: rotateX(25deg);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-rose-200 selection:text-rose-900" data-theme="rose">
+
+    <!-- Toast Notification Container (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Floating Navigation Bar -->
+    <nav class="sticky top-0 z-40 backdrop-blur-md border-b theme-border transition-colors duration-300" style="background-color: color-mix(in srgb, var(--bg-main) 85%, transparent);">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-2 font-serif font-bold text-lg sm:text-xl tracking-tight">
+                <span class="theme-accent-text text-2xl">♥</span>
+                <span id="nav-couple-names">Arka & Kirana</span>
+            </a>
+
+            <!-- Desktop Links -->
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium theme-muted-text">
+                <a href="#timeline" class="hover:opacity-100 transition-opacity">Kisah Kita</a>
+                <a href="#gallery" class="hover:opacity-100 transition-opacity">Galeri</a>
+                <a href="#letters" class="hover:opacity-100 transition-opacity">Surat Cinta</a>
+                <a href="#bucketlist" class="hover:opacity-100 transition-opacity">Bucket List</a>
+                <a href="#spinner" class="hover:opacity-100 transition-opacity">Ide Kencan</a>
+            </div>
+
+            <!-- Theme Switcher & Edit Button -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Theme Selector Pills -->
+                <div class="flex items-center gap-1.5 p-1 rounded-full border theme-border theme-soft" title="Pilih Tema Warna">
+                    <button onclick="setTheme('rose')" aria-label="Tema Romantic Rose" class="w-5 h-5 rounded-full bg-[#D96B78] border-2 border-white shadow-sm hover:scale-110 transition-transform" title="Romantic Rose"></button>
+                    <button onclick="setTheme('midnight')" aria-label="Tema Midnight Stargazing" class="w-5 h-5 rounded-full bg-[#1B1D2E] border-2 border-[#E2859B] shadow-sm hover:scale-110 transition-transform" title="Midnight Stargazing"></button>
+                    <button onclick="setTheme('sunset')" aria-label="Tema Warm Sunset" class="w-5 h-5 rounded-full bg-[#D97742] border-2 border-white shadow-sm hover:scale-110 transition-transform" title="Warm Sunset"></button>
+                </div>
+
+                <!-- Quick Edit Profile Button -->
+                <button onclick="openProfileModal()" class="theme-accent-bg text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-full shadow-sm flex items-center gap-1.5 active:scale-95">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                    <span class="hidden sm:inline">Edit Profil</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. HERO SECTION & LIVE RELATIONSHIP COUNTER -->
+    <header id="hero" class="relative min-h-[90vh] flex items-center justify-center hero-gradient overflow-hidden px-4 py-16">
+        <!-- Floating Petals / Hearts Canvas Container -->
+        <div id="particles-container" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <!-- Subtitle Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full theme-soft border theme-border text-xs sm:text-sm font-medium theme-accent-text mb-6 shadow-sm">
+                <span>✨</span>
+                <span>Setiap Detik Bersamamu Adalah Anugerah</span>
+            </div>
+
+            <!-- Couple Names Title -->
+            <h1 id="hero-couple-names" class="font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight mb-5 leading-tight">
+                Arka <span class="theme-accent-text italic font-normal">&</span> Kirana
+            </h1>
+
+            <!-- Romantic Quote -->
+            <p id="hero-quote" class="font-serif italic text-lg sm:text-xl md:text-2xl theme-muted-text max-w-2xl mx-auto mb-10 leading-relaxed">
+                "Di antara miliaran manusia di bumi, menemukanmu adalah kebetulan paling indah yang pernah kutemui."
+            </p>
+
+            <!-- Live Relationship Counter Card -->
+            <div class="theme-card rounded-3xl p-6 sm:p-8 max-w-3xl mx-auto mb-8">
+                <p class="text-xs sm:text-sm uppercase tracking-widest font-semibold theme-muted-text mb-4">
+                    Telah Merajut Kisah Sejak <span id="hero-start-date-display" class="theme-accent-text">14 Februari 2024</span>
+                </p>
+
+                <!-- Counter Grid -->
+                <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 sm:gap-4">
+                    <div class="theme-soft rounded-2xl p-3 sm:p-4 border theme-border">
+                        <div id="count-years" class="font-serif text-2xl sm:text-3xl font-bold theme-accent-text">0</div>
+                        <div class="text-xs font-medium theme-muted-text mt-1">Tahun</div>
+                    </div>
+                    <div class="theme-soft rounded-2xl p-3 sm:p-4 border theme-border">
+                        <div id="count-months" class="font-serif text-2xl sm:text-3xl font-bold theme-accent-text">0</div>
+                        <div class="text-xs font-medium theme-muted-text mt-1">Bulan</div>
+                    </div>
+                    <div class="theme-soft rounded-2xl p-3 sm:p-4 border theme-border">
+                        <div id="count-days" class="font-serif text-2xl sm:text-3xl font-bold theme-accent-text">0</div>
+                        <div class="text-xs font-medium theme-muted-text mt-1">Hari</div>
+                    </div>
+                    <div class="theme-soft rounded-2xl p-3 sm:p-4 border theme-border">
+                        <div id="count-hours" class="font-serif text-2xl sm:text-3xl font-bold theme-accent-text">0</div>
+                        <div class="text-xs font-medium theme-muted-text mt-1">Jam</div>
+                    </div>
+                    <div class="theme-soft rounded-2xl p-3 sm:p-4 border theme-border">
+                        <div id="count-minutes" class="font-serif text-2xl sm:text-3xl font-bold theme-accent-text">0</div>
+                        <div class="text-xs font-medium theme-muted-text mt-1">Menit</div>
+                    </div>
+                    <div class="theme-soft rounded-2xl p-3 sm:p-4 border theme-border">
+                        <div id="count-seconds" class="font-serif text-2xl sm:text-3xl font-bold theme-accent-text">0</div>
+                        <div class="text-xs font-medium theme-muted-text mt-1">Detik</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button onclick="openProfileModal()" class="theme-accent-bg px-6 py-3.5 rounded-full font-semibold text-sm sm:text-base shadow-lg flex items-center gap-2 hover:scale-105 transition-transform">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                    Edit Profil Pasangan
+                </button>
+                <a href="#timeline" class="theme-card px-6 py-3.5 rounded-full font-semibold text-sm sm:text-base hover:scale-105 transition-transform">
+                    Jelajahi Kisah Kita ↓
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 space-y-28 py-16">
+
+        <!-- 2. KISAH KITA (TIMELINE PERJALANAN CINTA) -->
+        <section id="timeline" class="reveal">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest theme-accent-text">Babak demi Babak</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Kisah Perjalanan Kita</h2>
+                    <p class="theme-muted-text text-sm sm:text-base mt-2 max-w-xl">Jejak langkah kecil dan momen tak terlupakan yang membentuk cerita kita hari ini.</p>
+                </div>
+                <button onclick="openTimelineModal()" class="theme-accent-bg px-5 py-2.5 rounded-full text-sm font-semibold self-start sm:self-auto flex items-center gap-2 shadow-sm active:scale-95">
+                    <span>+ Tambah Momen</span>
+                </button>
+            </div>
+
+            <!-- Vertical Timeline Container -->
+            <div class="relative max-w-3xl mx-auto">
+                <!-- Center/Left Vertical Line -->
+                <div class="absolute left-4 sm:left-1/2 top-0 bottom-0 w-0.5 theme-border bg-current opacity-25 -translate-x-1/2"></div>
+
+                <div id="timeline-list" class="space-y-10">
+                    <!-- Timeline items injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. GALERI KENANGAN (ALBUM POLAROID) -->
+        <section id="gallery" class="reveal">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest theme-accent-text">Bingkai Waktu</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Galeri Kenangan Polaroid</h2>
+                    <p class="theme-muted-text text-sm sm:text-base mt-2 max-w-xl">Potret senyum, tawa, dan tempat-tempat yang menjadi saksi kebersamaan kita.</p>
+                </div>
+                <button onclick="openGalleryModal()" class="theme-accent-bg px-5 py-2.5 rounded-full text-sm font-semibold self-start sm:self-auto flex items-center gap-2 shadow-sm active:scale-95">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    <span>Unggah Foto Baru</span>
+                </button>
+            </div>
+
+            <!-- Polaroid Grid -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Polaroid items injected via JS -->
+            </div>
+        </section>
+
+        <!-- 4. AMPLOP "BUKA SAAT..." (OPEN WHEN LETTERS) -->
+        <section id="letters" class="reveal">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest theme-accent-text">Kapsul Perasaan</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Amplop "Buka Saat..."</h2>
+                    <p class="theme-muted-text text-sm sm:text-base mt-2 max-w-xl">Pesan-pesan kecil yang kutulis khusus untuk menemanimu di berbagai suasana hati.</p>
+                </div>
+                <button onclick="openNewLetterModal()" class="theme-accent-bg px-5 py-2.5 rounded-full text-sm font-semibold self-start sm:self-auto flex items-center gap-2 shadow-sm active:scale-95">
+                    <span>✉ Tulis Surat Baru</span>
+                </button>
+            </div>
+
+            <!-- Envelopes Grid -->
+            <div id="letters-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Envelope cards injected via JS -->
+            </div>
+        </section>
+
+        <!-- 5 & 6. BUCKET LIST BERSAMA & RODA IDE KENCAN (2-Column Section) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start reveal">
+            
+            <!-- 5. BUCKET LIST BERSAMA (7 cols) -->
+            <section id="bucketlist" class="lg:col-span-7 theme-card rounded-3xl p-6 sm:p-8">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest theme-accent-text">Mimpi Kita</span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Bucket List Bersama</h2>
+                    </div>
+                    <span id="bucket-progress" class="text-xs font-bold px-3 py-1.5 rounded-full theme-soft theme-accent-text border theme-border">
+                        0/0 Tercapai
+                    </span>
+                </div>
+
+                <!-- Add New Bucket Item Form -->
+                <form id="bucket-form" onsubmit="addBucketItem(event)" class="flex gap-2 mb-6">
+                    <input type="text" id="bucket-input" required placeholder="Tulis impian atau rencana kencan baru..." class="flex-1 px-4 py-3 rounded-2xl border theme-border bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-rose-300">
+                    <button type="submit" class="theme-accent-bg px-5 py-3 rounded-2xl text-sm font-semibold shrink-0 active:scale-95">
+                        Tambah
+                    </button>
+                </form>
+
+                <!-- Bucket List Items -->
+                <ul id="bucket-list-container" class="space-y-3 max-h-[380px] overflow-y-auto pr-1">
+                    <!-- Items injected via JS -->
+                </ul>
+            </section>
+
+            <!-- 6. RODA IDE KENCAN / DATE NIGHT SPINNER (5 cols) -->
+            <section id="spinner" class="lg:col-span-5 theme-card rounded-3xl p-6 sm:p-8 text-center">
+                <span class="text-xs font-bold uppercase tracking-widest theme-accent-text">Bingung Mau Ngapain?</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1 mb-2">Roda Ide Kencan</h2>
+                <p class="theme-muted-text text-xs sm:text-sm mb-6">Putar roda keberuntungan untuk menentukan aktivitas kencan kita berikutnya!</p>
+
+                <!-- Wheel Container -->
+                <div class="relative w-64 h-64 sm:w-72 sm:h-72 mx-auto mb-6 flex items-center justify-center">
+                    <!-- Top Pointer -->
+                    <div class="absolute -top-3 z-20 text-2xl drop-shadow-md theme-accent-text">▼</div>
+                    
+                    <!-- Canvas Wheel -->
+                    <canvas id="date-wheel" class="w-full h-full rounded-full shadow-lg border-4 border-white"></canvas>
+                    
+                    <!-- Center Spin Button -->
+                    <button id="spin-btn" onclick="spinWheel()" class="absolute z-10 w-16 h-16 rounded-full theme-accent-bg font-bold text-xs uppercase tracking-wider shadow-xl border-4 border-white flex items-center justify-center hover:scale-105 active:scale-95 transition-transform">
+                        PUTAR
+                    </button>
+                </div>
+
+                <!-- Spin Result Display -->
+                <div id="spin-result-box" class="theme-soft rounded-2xl p-4 border theme-border min-h-[76px] flex flex-col items-center justify-center">
+                    <span class="text-xs theme-muted-text">Hasil Pilihan:</span>
+                    <p id="spin-result-text" class="font-serif font-bold text-lg theme-accent-text mt-0.5">Klik "PUTAR" untuk mulai!</p>
+                </div>
+
+                <!-- Add Custom Date Idea -->
+                <form onsubmit="addDateIdea(event)" class="flex gap-2 mt-4">
+                    <input type="text" id="date-idea-input" placeholder="Tambah opsi kencan..." class="flex-1 px-3.5 py-2 rounded-xl border theme-border bg-transparent text-xs focus:outline-none">
+                    <button type="submit" class="px-3.5 py-2 rounded-xl border theme-border text-xs font-semibold hover:opacity-80">
+                        + Opsi
+                    </button>
+                </form>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t theme-border py-10 text-center theme-muted-text text-sm mt-16">
+        <p class="font-serif italic text-base mb-1" id="footer-names">Dibuat dengan penuh cinta untuk Arka & Kirana</p>
+        <p class="text-xs opacity-75">Semua kenangan tersimpan otomatis secara lokal di perangkatmu.</p>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODALS SECTION                                                        -->
+    <!-- ===================================================================== -->
+
+    <!-- 1. Modal Edit Profil Pasangan -->
+    <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="theme-card rounded-3xl max-w-md w-full p-6 sm:p-8 relative animate-fadeIn">
+            <button onclick="closeModal('profile-modal')" class="absolute top-5 right-5 theme-muted-text hover:opacity-75 text-xl">✕</button>
+            <h3 class="font-serif text-2xl font-bold mb-1">Edit Profil Pasangan</h3>
+            <p class="theme-muted-text text-xs mb-6">Sesuaikan nama, tanggal jadian, dan kutipan spesial kalian.</p>
+            
+            <form onsubmit="saveProfile(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">Nama Pasangan</label>
+                    <input type="text" id="input-couple-names" required class="w-full px-4 py-2.5 rounded-xl border theme-border bg-transparent text-sm focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">Tanggal Jadian / Anniversary</label>
+                    <input type="date" id="input-start-date" required class="w-full px-4 py-2.5 rounded-xl border theme-border bg-transparent text-sm focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">Kutipan Romantis</label>
+                    <textarea id="input-quote" rows="3" required class="w-full px-4 py-2.5 rounded-xl border theme-border bg-transparent text-sm focus:outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('profile-modal')" class="px-4 py-2.5 rounded-xl border theme-border text-sm font-medium">Batal</button>
+                    <button type="submit" class="theme-accent-bg px-5 py-2.5 rounded-xl text-sm font-semibold">Simpan Perubahan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Modal Tambah / Edit Timeline -->
+    <div id="timeline-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="theme-card rounded-3xl max-w-md w-full p-6 sm:p-8 relative">
+            <button onclick="closeModal('timeline-modal')" class="absolute top-5 right-5 theme-muted-text hover:opacity-75 text-xl">✕</button>
+            <h3 id="timeline-modal-title" class="font-serif text-2xl font-bold mb-1">Tambah Momen Spesial</h3>
+            <p class="theme-muted-text text-xs mb-6">Catat tanggal penting dalam perjalanan cinta kalian.</p>
+            
+            <form onsubmit="saveTimelineItem(event)" class="space-y-4">
+                <input type="hidden" id="timeline-edit-id">
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">Judul Momen</label>
+                    <input type="text" id="input-tl-title" required placeholder="Contoh: Pertama Kali Nonton Bioskop" class="w-full px-4 py-2.5 rounded-xl border theme-border bg-transparent text-sm focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">Tanggal</label>
+                    <input type="date" id="input-tl-date" required class="w-full px-4 py-2.5 rounded-xl border theme-border bg-transparent text-sm focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">Cerita Singkat</label>
+                    <textarea id="input-tl-desc" rows="3" required placeholder="Ceritakan kesan manis di hari itu..." class="w-full px-4 py-2.5 rounded-xl border theme-border bg-transparent text-sm focus:outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('timeline-modal')" class="px-4 py-2.5 rounded-xl border theme-border text-sm font-medium">Batal</button>
+                    <button type="submit" class="theme-accent-bg px-5 py-2.5 rounded-xl text-sm font-semibold">Simpan Momen</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. Modal Unggah Foto Polaroid -->
+    <div id="gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="theme-card rounded-3xl max-w-md w-full p-6 sm:p-8 relative">
+            <button onclick="closeModal('gallery-modal')" class="absolute top-5 right-5 theme-muted-text hover:opacity-75 text-xl">✕</button>
+            <h3 class="font-serif text-2xl font-bold mb-1">Tambah Kenangan Polaroid</h3>
+            <p class="theme-muted-text text-xs mb-6">Unggah foto dari perangkatmu untuk disimpan ke album.</p>
+            
+            <form onsubmit="savePolaroidItem(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">Pilih Foto (JPG/PNG)</label>
+                    <input type="file" id="input-photo-file" accept="image/*" required class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-rose-100 file:text-rose-700 hover:file:bg-rose-200">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">Caption Manis</label>
+                    <input type="text" id="input-photo-caption" required placeholder="Contoh: Senja di tepi pantai bersamamu" class="w-full px-4 py-2.5 rounded-xl border theme-border bg-transparent text-sm focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">Tanggal Foto</label>
+                    <input type="date" id="input-photo-date" required class="w-full px-4 py-2.5 rounded-xl border theme-border bg-transparent text-sm focus:outline-none">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('gallery-modal')" class="px-4 py-2.5 rounded-xl border theme-border text-sm font-medium">Batal</button>
+                    <button type="submit" class="theme-accent-bg px-5 py-2.5 rounded-xl text-sm font-semibold">Simpan Foto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. Modal Baca Surat Cinta (Open When Letter Reader) -->
+    <div id="read-letter-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="theme-card rounded-3xl max-w-lg w-full p-6 sm:p-10 relative shadow-2xl">
+            <button onclick="closeModal('read-letter-modal')" class="absolute top-5 right-5 theme-muted-text hover:opacity-75 text-xl">✕</button>
+            <div class="text-center mb-6">
+                <span class="inline-block text-3xl mb-2">💌</span>
+                <h3 id="reader-letter-title" class="font-serif text-2xl sm:text-3xl font-bold theme-accent-text">Buka saat kamu rindu</h3>
+                <div class="w-16 h-0.5 theme-accent-bg mx-auto mt-3 rounded-full opacity-50"></div>
+            </div>
+            <div id="reader-letter-body" class="font-serif text-base sm:text-lg leading-relaxed whitespace-pre-line theme-soft p-6 rounded-2xl border theme-border max-h-[55vh] overflow-y-auto">
+                <!-- Isi surat -->
+            </div>
+            <div class="mt-6 flex justify-between items-center">
+                <button id="delete-letter-btn" class="text-xs text-red-500 hover:underline">Hapus Surat Ini</button>
+                <button onclick="closeModal('read-letter-modal')" class="theme-accent-bg px-6 py-2.5 rounded-full text-sm font-semibold">Tutup Surat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. Modal Tulis Surat Baru -->
+    <div id="new-letter-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="theme-card rounded-3xl max-w-md w-full p-6 sm:p-8 relative">
+            <button onclick="closeModal('new-letter-modal')" class="absolute top-5 right-5 theme-muted-text hover:opacity-75 text-xl">✕</button>
+            <h3 class="font-serif text-2xl font-bold mb-1">Tulis Amplop "Buka Saat..."</h3>
+            <p class="theme-muted-text text-xs mb-6">Simpan pesan rahasia untuk dibaca pasanganmu nanti.</p>
+            
+            <form onsubmit="saveNewLetter(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">Judul Amplop</label>
+                    <input type="text" id="input-letter-title" required placeholder="Contoh: Buka saat kamu butuh semangat" class="w-full px-4 py-2.5 rounded-xl border theme-border bg-transparent text-sm focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold mb-1.5">Isi Surat Cinta</label>
+                    <textarea id="input-letter-content" rows="5" required placeholder="Tuliskan kata-kata hangat dari hatimu..." class="w-full px-4 py-2.5 rounded-xl border theme-border bg-transparent text-sm focus:outline-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('new-letter-modal')" class="px-4 py-2.5 rounded-xl border theme-border text-sm font-medium">Batal</button>
+                    <button type="submit" class="theme-accent-bg px-5 py-2.5 rounded-xl text-sm font-semibold">Segel Amplop</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT LOGIC                                                      -->
+    <!-- ===================================================================== -->
+    <script>
+        // --- 1. DEFAULT DATA & STATE MANAGEMENT ---
+        const STORAGE_KEY = 'our_love_story_data_v1';
+
+        const defaultData = {
+            theme: 'rose',
+            profile: {
+                names: 'Arka & Kirana',
+                startDate: '2024-02-14',
+                quote: '"Di antara miliaran manusia di bumi, menemukanmu adalah kebetulan paling indah yang pernah kutemui."'
+            },
+            timeline: [
+                {
+                    id: 'tl-1',
+                    date: '2023-11-18',
+                    title: 'Pertama Kali Bertemu',
+                    desc: 'Berawal dari obrolan ringan di kedai kopi sudut kota saat hujan sore hari. Tak disangka, percakapan itu menjadi awal dari segalanya.'
+                },
+                {
+                    id: 'tl-2',
+                    date: '2024-02-14',
+                    title: 'Resmi Bersama',
+                    desc: 'Di bawah langit malam yang tenang, kita sepakat untuk berjalan beriringan dan saling menjaga hati satu sama lain.'
+                },
+                {
+                    id: 'tl-3',
+                    date: '2024-08-24',
+                    title: 'Liburan Pertama Kita',
+                    desc: 'Menyaksikan matahari terbit bersama di puncak bukit, tertawa lepas melupakan penat rutinitas.'
+                }
+            ],
+            gallery: [
+                {
+                    id: 'gal-1',
+                    caption: 'Kopi sore & cerita tanpa habisnya',
+                    date: '2024-03-10',
+                    type: 'svg',
+                    svgId: 'sunset-coffee'
+                },
+                {
+                    id: 'gal-2',
+                    caption: 'Menatap bintang di malam minggu',
+                    date: '2024-06-15',
+                    type: 'svg',
+                    svgId: 'starry-night'
+                },
+                {
+                    id: 'gal-3',
+                    caption: 'Piknik kecil di taman bunga',
+                    date: '2024-09-21',
+                    type: 'svg',
+                    svgId: 'floral-picnic'
+                }
+            ],
+            letters: [
+                {
+                    id: 'let-1',
+                    title: 'Buka saat kamu rindu',
+                    content: 'Hai sayang,\n\nKalau kamu membuka amplop ini, berarti jarak sedang memisahkan kita sebentar. Pejamkan matamu sejenak, tarik napas dalam, dan ingatlah bahwa di sudut kota yang lain, aku juga sedang memikirkanmu.\n\nSampai bertemu secepatnya. Aku sayang kamu selalu.'
+                },
+                {
+                    id: 'let-2',
+                    title: 'Buka saat harimu berat',
+                    content: 'Untuk kamu yang selalu berusaha hebat hari ini,\n\nTidak apa-apa kalau hari ini terasa melelahkan. Kamu tidak harus selalu kuat sendirian. Istirahatlah sejenak, minum segelas air hangat, dan ceritakan semuanya padaku nanti. Aku selalu jadi rumah tempatmu pulang.'
+                },
+                {
+                    id: 'let-3',
+                    title: 'Untuk anniversary kita',
+                    content: 'Selamat merayakan hari jadi kita!\n\nTerima kasih sudah bertahan, bertumbuh, dan mencintaiku dengan sabar selama ini. Semoga masih ada puluhan tahun lagi untuk kita isi dengan tawa, petualangan baru, dan kebahagiaan sederhana.'
+                }
+            ],
+            bucketList: [
+                { id: 'bl-1', text: 'Masak makan malam romantis berdua di rumah', done: true },
+                { id: 'bl-2', text: 'Menyaksikan matahari terbit di pantai', done: true },
+                { id: 'bl-3', text: 'Road trip lintas kota sambil mendengarkan playlist favorit', done: false },
+                { id: 'bl-4', text: 'Membuat keramik atau melukis bersama di akhir pekan', done: false },
+                { id: 'bl-5', text: 'Menonton konser musisi favorit secara langsung', done: false }
+            ],
+            dateIdeas: [
+                'Masak bareng di rumah',
+                'Nonton film marathon',
+                'Piknik sore di taman',
+                'Coffee shop hopping',
+                'Jalan malam cari street food',
+                'Main board game berdua',
+                'Kunjungi museum / galeri seni',
+                'Stargazing di rooftop'
+            ]
+        };
+
+        let appData = loadData();
+
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    return { ...defaultData, ...JSON.parse(saved) };
+                }
+            } catch (e) {
+                console.error('Gagal memuat data:', e);
+            }
+            return JSON.parse(JSON.stringify(defaultData));
+        }
+
+        function saveData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+            } catch (e) {
+                showToast('Penyimpanan penuh, coba hapus beberapa foto lama.', 'error');
+            }
+        }
+
+        // --- 2. TOAST NOTIFICATION ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-medium text-white flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0 ${
+                type === 'error' ? 'bg-red-500' : 'theme-accent-bg'
+            }`;
+            toast.innerHTML = `<span>${type === 'error' ? '⚠️' : '💖'}</span><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // --- 3. THEME & PARTICLES ---
+        function setTheme(themeName) {
+            appData.theme = themeName;
+            document.body.setAttribute('data-theme', themeName);
+            saveData();
+            drawWheel(); // Redraw wheel colors to match theme
+        }
+
+        function initParticles() {
+            const container = document.getElementById('particles-container');
+            const symbols = ['♥', '🌸', '✨', '♡'];
+            for (let i = 0; i < 18; i++) {
+                const el = document.createElement('span');
+                el.className = 'particle theme-accent-text select-none';
+                el.textContent = symbols[i % symbols.length];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.fontSize = (Math.random() * 14 + 10) + 'px';
+                el.style.animationDuration = (Math.random() * 12 + 12) + 's';
+                el.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        // --- 4. PROFILE & LIVE RELATIONSHIP COUNTER ---
+        function renderProfile() {
+            const { names, startDate, quote } = appData.profile;
+            document.getElementById('nav-couple-names').textContent = names;
+            document.getElementById('footer-names').textContent = `Dibuat dengan penuh cinta untuk ${names}`;
+            document.getElementById('hero-quote').textContent = quote;
+
+            // Format names with styled '&' if present
+            if (names.includes('&')) {
+                const parts = names.split('&');
+                document.getElementById('hero-couple-names').innerHTML = `${parts[0].trim()} <span class="theme-accent-text italic font-normal">&</span> ${parts.slice(1).join('&').trim()}`;
+            } else {
+                document.getElementById('hero-couple-names').textContent = names;
+            }
+
+            // Format Indonesian Date
+            const dateObj = new Date(startDate + 'T00:00:00');
+            const formattedDate = dateObj.toLocaleDateString('id-ID', {
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric'
+            });
+            document.getElementById('hero-start-date-display').textContent = formattedDate;
+        }
+
+        function updateCounter() {
+            const start = new Date(appData.profile.startDate + 'T00:00:00');
+            const now = new Date();
+            
+            if (isNaN(start.getTime()) || now < start) {
+                ['years', 'months', 'days', 'hours', 'minutes', 'seconds'].forEach(unit => {
+                    document.getElementById(`count-${unit}`).textContent = '0';
+                });
+                return;
+            }
+
+            let years = now.getFullYear() - start.getFullYear();
+            let months = now.getMonth() - start.getMonth();
+            let days = now.getDate() - start.getDate();
+            let hours = now.getHours() - start.getHours();
+            let minutes = now.getMinutes() - start.getMinutes();
+            let seconds = now.getSeconds() - start.getSeconds();
+
+            if (seconds < 0) { seconds += 60; minutes--; }
+            if (minutes < 0) { minutes += 60; hours--; }
+            if (hours < 0) { hours += 24; days--; }
+            if (days < 0) {
+                const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+                days += prevMonth.getDate();
+                months--;
+            }
+            if (months < 0) { months += 12; years--; }
+
+            document.getElementById('count-years').textContent = years;
+            document.getElementById('count-months').textContent = months;
+            document.getElementById('count-days').textContent = days;
+            document.getElementById('count-hours').textContent = String(hours).padStart(2, '0');
+            document.getElementById('count-minutes').textContent = String(minutes).padStart(2, '0');
+            document.getElementById('count-seconds').textContent = String(seconds).padStart(2, '0');
+        }
+
+        function openProfileModal() {
+            document.getElementById('input-couple-names').value = appData.profile.names;
+            document.getElementById('input-start-date').value = appData.profile.startDate;
+            document.getElementById('input-quote').value = appData.profile.quote;
+            openModal('profile-modal');
+        }
+
+        function saveProfile(e) {
+            e.preventDefault();
+            appData.profile.names = document.getElementById('input-couple-names').value.trim();
+            appData.profile.startDate = document.getElementById('input-start-date').value;
+            appData.profile.quote = document.getElementById('input-quote').value.trim();
+            saveData();
+            renderProfile();
+            updateCounter();
+            closeModal('profile-modal');
+            showToast('Profil pasangan berhasil diperbarui!');
+        }
+
+        // --- 5. TIMELINE PERJALANAN CINTA ---
+        function renderTimeline() {
+            const list = document.getElementById('timeline-list');
+            // Sort chronologically
+            const sorted = [...appData.timeline].sort((a, b) => new Date(a.date) - new Date(b.date));
+
+            if (sorted.length === 0) {
+                list.innerHTML = `<p class="text-center theme-muted-text text-sm py-8">Belum ada momen tercatat. Klik "+ Tambah Momen" untuk memulai.</p>`;
+                return;
+            }
+
+            list.innerHTML = sorted.map((item, idx) => {
+                const isEven = idx % 2 === 0;
+                const dateFormatted = new Date(item.date + 'T00:00:00').toLocaleDateString('id-ID', {
+                    day: 'numeric', month: 'long', year: 'numeric'
+                });
+
+                return `
+                <div class="relative flex flex-col sm:flex-row items-start sm:items-center ${isEven ? 'sm:flex-row-reverse' : ''} gap-6 pl-10 sm:pl-0">
+                    <!-- Dot Marker -->
+                    <div class="absolute left-4 sm:left-1/2 w-4 h-4 rounded-full theme-accent-bg border-4 border-white shadow -translate-x-1/2 mt-1.5 sm:mt-0 z-10"></div>
+                    
+                    <!-- Spacer for alternating layout -->
+                    <div class="hidden sm:block sm:w-1/2"></div>
+
+                    <!-- Content Card -->
+                    <div class="w-full sm:w-1/2 ${isEven ? 'sm:pr-8' : 'sm:pl-8'}">
+                        <div class="theme-card rounded-2xl p-5 sm:p-6 group relative">
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="text-xs font-bold uppercase tracking-wider theme-accent-text">${dateFormatted}</span>
+                                <div class="flex items-center gap-2 opacity-80 sm:opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <button onclick="openTimelineModal('${item.id}')" class="text-xs theme-muted-text hover:underline" title="Edit">Edit</button>
+                                    <button onclick="deleteTimelineItem('${item.id}')" class="text-xs text-red-500 hover:underline" title="Hapus">Hapus</button>
+                                </div>
+                            </div>
+                            <h3 class="font-serif text-xl font-bold mb-2">${escapeHTML(item.title)}</h3>
+                            <p class="theme-muted-text text-sm leading-relaxed">${escapeHTML(item.desc)}</p>
+                        </div>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function openTimelineModal(editId = null) {
+            const modalTitle = document.getElementById('timeline-modal-title');
+            const idInput = document.getElementById('timeline-edit-id');
+            const titleInput = document.getElementById('input-tl-title');
+            const dateInput = document.getElementById('input-tl-date');
+            const descInput = document.getElementById('input-tl-desc');
+
+            if (editId) {
+                const item = appData.timeline.find(t => t.id === editId);
+                if (!item) return;
+                modalTitle.textContent = 'Edit Momen Spesial';
+                idInput.value = item.id;
+                titleInput.value = item.title;
+                dateInput.value = item.date;
+                descInput.value = item.desc;
+            } else {
+                modalTitle.textContent = 'Tambah Momen Spesial';
+                idInput.value = '';
+                titleInput.value = '';
+                dateInput.value = new Date().toISOString().split('T')[0];
+                descInput.value = '';
+            }
+            openModal('timeline-modal');
+        }
+
+        function saveTimelineItem(e) {
+            e.preventDefault();
+            const editId = document.getElementById('timeline-edit-id').value;
+            const title = document.getElementById('input-tl-title').value.trim();
+            const date = document.getElementById('input-tl-date').value;
+            const desc = document.getElementById('input-tl-desc').value.trim();
+
+            if (editId) {
+                const idx = appData.timeline.findIndex(t => t.id === editId);
+                if (idx !== -1) {
+                    appData.timeline[idx] = { id: editId, title, date, desc };
+                    showToast('Momen berhasil diperbarui!');
+                }
+            } else {
+                appData.timeline.push({
+                    id: 'tl-' + Date.now(),
+                    title,
+                    date,
+                    desc
+                });
+                showToast('Momen baru ditambahkan ke kisah kita!');
+            }
+
+            saveData();
+            renderTimeline();
+            closeModal('timeline-modal');
+        }
+
+        function deleteTimelineItem(id) {
+            appData.timeline = appData.timeline.filter(t => t.id !== id);
+            saveData();
+            renderTimeline();
+            showToast('Momen telah dihapus.');
+        }
+
+        // --- 6. GALERI KENANGAN POLAROID ---
+        function getDefaultSVGArtwork(svgId) {
+            const artworks = {
+                'sunset-coffee': `
+                    <svg viewBox="0 0 300 240" class="w-full h-full object-cover">
+                        <defs>
+                            <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FAD0C4"/>
+                                <stop offset="100%" stop-color="#FF9A9E"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="300" height="240" fill="url(#g1)"/>
+                        <circle cx="150" cy="110" r="48" fill="#FFF3E0" opacity="0.85"/>
+                        <path d="M0 175 Q90 145 160 175 T300 165 L300 240 L0 240 Z" fill="#D96B78" opacity="0.6"/>
+                        <path d="M0 195 Q120 175 210 195 T300 185 L300 240 L0 240 Z" fill="#8E414C" opacity="0.7"/>
+                        <text x="150" y="118" text-anchor="middle" font-size="28">☕</text>
+                    </svg>`,
+                'starry-night': `
+                    <svg viewBox="0 0 300 240" class="w-full h-full object-cover">
+                        <defs>
+                            <linearGradient id="g2" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#1E213A"/>
+                                <stop offset="100%" stop-color="#4A3B69"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="300" height="240" fill="url(#g2)"/>
+                        <circle cx="65" cy="55" r="2" fill="#FFF"/>
+                        <circle cx="230" cy="45" r="2.5" fill="#FFF"/>
+                        <circle cx="190" cy="85" r="1.5" fill="#FFF"/>
+                        <circle cx="95" cy="95" r="1.8" fill="#FFF"/>
+                        <circle cx="215" cy="65" r="22" fill="#FDE68A" opacity="0.9"/>
+                        <path d="M0 180 L95 120 L175 185 L235 135 L300 185 L300 240 L0 240 Z" fill="#141629"/>
+                        <text x="150" y="130" text-anchor="middle" font-size="26">✨</text>
+                    </svg>`,
+                'floral-picnic': `
+                    <svg viewBox="0 0 300 240" class="w-full h-full object-cover">
+                        <defs>
+                            <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#FDE8E9"/>
+                                <stop offset="100%" stop-color="#F8C8DC"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="300" height="240" fill="url(#g3)"/>
+                        <circle cx="90" cy="90" r="35" fill="#F49AC2" opacity="0.45"/>
+                        <circle cx="210" cy="130" r="45" fill="#D96B78" opacity="0.35"/>
+                        <circle cx="150" cy="115" r="40" fill="#FFFFFF" opacity="0.7"/>
+                        <text x="150" y="125" text-anchor="middle" font-size="32">🌸</text>
+                    </svg>`
+            };
+            return artworks[svgId] || artworks['sunset-coffee'];
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('gallery-grid');
+            grid.innerHTML = appData.gallery.map(item => {
+                const dateFormatted = new Date(item.date + 'T00:00:00').toLocaleDateString('id-ID', {
+                    day: 'numeric', month: 'short', year: 'numeric'
+                });
+
+                const mediaContent = item.type === 'image'
+                    ? `<img src="${item.dataUrl}" alt="${escapeHTML(item.caption)}" class="w-full h-full object-cover">`
+                    : getDefaultSVGArtwork(item.svgId);
+
+                return `
+                <div class="polaroid-card rounded-xl relative group">
+                    <button onclick="deletePolaroid('${item.id}')" class="absolute top-4 right-4 z-20 w-7 h-7 rounded-full bg-black/60 text-white text-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center" title="Hapus Foto">✕</button>
+                    <div class="aspect-[4/3] w-full overflow-hidden rounded-lg bg-stone-100 mb-3">
+                        ${mediaContent}
+                    </div>
+                    <p class="font-serif italic text-base text-stone-800 text-center px-2">${escapeHTML(item.caption)}</p>
+                    <p class="text-[11px] text-stone-400 text-center mt-1 uppercase tracking-wider">${dateFormatted}</p>
+                </div>
+                `;
+            }).join('');
+        }
+
+        function openGalleryModal() {
+            document.getElementById('input-photo-file').value = '';
+            document.getElementById('input-photo-caption').value = '';
+            document.getElementById('input-photo-date').value = new Date().toISOString().split('T')[0];
+            openModal('gallery-modal');
+        }
+
+        function savePolaroidItem(e) {
+            e.preventDefault();
+            const fileInput = document.getElementById('input-photo-file');
+            const caption = document.getElementById('input-photo-caption').value.trim();
+            const date = document.getElementById('input-photo-date').value;
+
+            if (!fileInput.files || !fileInput.files[0]) return;
+
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+
+            reader.onload = function(event) {
+                // Resize image via canvas to prevent localStorage quota overflow
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxWidth = 700;
+                    const scale = Math.min(1, maxWidth / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+                    appData.gallery.unshift({
+                        id: 'gal-' + Date.now(),
+                        caption,
+                        date,
+                        type: 'image',
+                        dataUrl: compressedDataUrl
+                    });
+                    saveData();
+                    renderGallery();
+                    closeModal('gallery-modal');
+                    showToast('Foto kenangan baru berhasil disimpan!');
+                };
+                img.src = event.target.result;
+            };
+
+            reader.readAsDataURL(file);
+        }
+
+        function deletePolaroid(id) {
+            appData.gallery = appData.gallery.filter(g => g.id !== id);
+            saveData();
+            renderGallery();
+            showToast('Foto dihapus dari galeri.');
+        }
+
+        // --- 7. AMPLOP "BUKA SAAT..." (OPEN WHEN LETTERS) ---
+        function renderLetters() {
+            const grid = document.getElementById('letters-grid');
+            grid.innerHTML = appData.letters.map(letter => `
+                <div onclick="openReadLetter('${letter.id}')" class="envelope-card theme-card rounded-2xl cursor-pointer group">
+                    <!-- Envelope Top Flap Accent -->
+                    <div class="envelope-flap h-12 theme-soft border-b theme-border"></div>
+                    
+                    <div class="p-6 pt-2 text-center">
+                        <!-- Wax Seal Icon -->
+                        <div class="w-11 h-11 rounded-full theme-accent-bg mx-auto -mt-8 mb-4 flex items-center justify-center shadow-md text-lg group-hover:scale-110 transition-transform">
+                            ♥
+                        </div>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold mb-2">${escapeHTML(letter.title)}</h3>
+                        <p class="text-xs theme-muted-text">Ketuk untuk membuka segel amplop</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openReadLetter(id) {
+            const letter = appData.letters.find(l => l.id === id);
+            if (!letter) return;
+
+            document.getElementById('reader-letter-title').textContent = letter.title;
+            document.getElementById('reader-letter-body').textContent = letter.content;
+            
+            const deleteBtn = document.getElementById('delete-letter-btn');
+            deleteBtn.onclick = function() {
+                appData.letters = appData.letters.filter(l => l.id !== id);
+                saveData();
+                renderLetters();
+                closeModal('read-letter-modal');
+                showToast('Amplop surat telah dihapus.');
+            };
+
+            openModal('read-letter-modal');
+        }
+
+        function openNewLetterModal() {
+            document.getElementById('input-letter-title').value = '';
+            document.getElementById('input-letter-content').value = '';
+            openModal('new-letter-modal');
+        }
+
+        function saveNewLetter(e) {
+            e.preventDefault();
+            const title = document.getElementById('input-letter-title').value.trim();
+            const content = document.getElementById('input-letter-content').value.trim();
+
+            appData.letters.push({
+                id: 'let-' + Date.now(),
+                title,
+                content
+            });
+            saveData();
+            renderLetters();
+            closeModal('new-letter-modal');
+            showToast('Amplop surat cinta berhasil disegel!');
+        }
+
+        // --- 8. BUCKET LIST BERSAMA ---
+        function renderBucketList() {
+            const container = document.getElementById('bucket-list-container');
+            const total = appData.bucketList.length;
+            const completed = appData.bucketList.filter(i => i.done).length;
+            document.getElementById('bucket-progress').textContent = `${completed}/${total} Tercapai`;
+
+            container.innerHTML = appData.bucketList.map(item => `
+                <li class="flex items-center justify-between gap-3 p-3.5 rounded-2xl theme-soft border theme-border group">
+                    <label class="flex items-center gap-3 cursor-pointer flex-1 select-none">
+                        <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleBucketItem('${item.id}')" class="w-5 h-5 rounded-md accent-[#D96B78] cursor-pointer">
+                        <span class="text-sm font-medium transition-all ${item.done ? 'line-through opacity-55' : ''}">
+                            ${escapeHTML(item.text)}
+                        </span>
+                    </label>
+                    <button onclick="deleteBucketItem('${item.id}')" class="text-xs text-red-400 hover:text-red-600 opacity-70 sm:opacity-0 group-hover:opacity-100 transition-opacity px-2">
+                        ✕
+                    </button>
+                </li>
+            `).join('');
+        }
+
+        function addBucketItem(e) {
+            e.preventDefault();
+            const input = document.getElementById('bucket-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            appData.bucketList.unshift({
+                id: 'bl-' + Date.now(),
+                text,
+                done: false
+            });
+            input.value = '';
+            saveData();
+            renderBucketList();
+            showToast('Impian baru ditambahkan ke Bucket List!');
+        }
+
+        function toggleBucketItem(id) {
+            const item = appData.bucketList.find(i => i.id === id);
+            if (item) {
+                item.done = !item.done;
+                saveData();
+                renderBucketList();
+                if (item.done) showToast('Yeay! Satu impian bersama tercapai! 🎉');
+            }
+        }
+
+        function deleteBucketItem(id) {
+            appData.bucketList = appData.bucketList.filter(i => i.id !== id);
+            saveData();
+            renderBucketList();
+        }
+
+        // --- 9. RODA IDE KENCAN (DATE NIGHT SPINNER) ---
+        let currentAngle = 0;
+        let isSpinning = false;
+
+        function drawWheel() {
+            const canvas = document.getElementById('date-wheel');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const size = 320;
+            canvas.width = size;
+            canvas.height = size;
+
+            const ideas = appData.dateIdeas;
+            const numSegments = ideas.length;
+            const arcSize = (2 * Math.PI) / numSegments;
+            const centerX = size / 2;
+            const centerY = size / 2;
+            const radius = size / 2 - 4;
+
+            // Theme-aware segment colors
+            const palettes = {
+                rose: ['#D96B78', '#F4A6B0', '#E58894', '#F9CED3'],
+                midnight: ['#E2859B', '#3E4266', '#9D5C72', '#2B2E4A'],
+                sunset: ['#D97742', '#F2B183', '#E6915E', '#FAD4B8']
+            };
+            const colors = palettes[appData.theme] || palettes.rose;
+
+            ctx.clearRect(0, 0, size, size);
+
+            for (let i = 0; i < numSegments; i++) {
+                const angle = currentAngle + i * arcSize;
+                ctx.beginPath();
+                ctx.moveTo(centerX, centerY);
+                ctx.arc(centerX, centerY, radius, angle, angle + arcSize);
+                ctx.closePath();
+
+                ctx.fillStyle = colors[i % colors.length];
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#FFFFFF';
+                ctx.stroke();
+
+                // Draw Text
+                ctx.save();
+                ctx.translate(centerX, centerY);
+                ctx.rotate(angle + arcSize / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = (appData.theme === 'midnight' || i % 2 === 0) ? '#FFFFFF' : '#2D2426';
+                ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+                
+                const label = ideas[i].length > 18 ? ideas[i].substring(0, 16) + '...' : ideas[i];
+                ctx.fillText(label, radius - 16, 4);
+                ctx.restore();
+            }
+        }
+
+        function spinWheel() {
+            if (isSpinning || appData.dateIdeas.length === 0) return;
+            isSpinning = true;
+
+            const spinDuration = 3500;
+            const startAngle = currentAngle;
+            const extraSpins = (Math.floor(Math.random() * 5) + 5) * 2 * Math.PI;
+            const randomOffset = Math.random() * 2 * Math.PI;
+            const targetAngle = startAngle + extraSpins + randomOffset;
+            const startTime = performance.now();
+
+            function animateSpin(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / spinDuration, 1);
+                // Ease-out cubic
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                currentAngle = startAngle + (targetAngle - startAngle) * easeOut;
+                drawWheel();
+
+                if (progress < 1) {
+                    requestAnimationFrame(animateSpin);
+                } else {
+                    isSpinning = false;
+                    // Calculate winning segment at top pointer (-PI/2)
+                    const numSegments = appData.dateIdeas.length;
+                    const arcSize = (2 * Math.PI) / numSegments;
+                    const normalizedAngle = (1.5 * Math.PI - (currentAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+                    const winningIndex = Math.floor(normalizedAngle / arcSize) % numSegments;
+                    
+                    const chosenIdea = appData.dateIdeas[winningIndex];
+                    document.getElementById('spin-result-text').textContent = `🎉 ${chosenIdea}`;
+                    showToast(`Ide kencan terpilih: ${chosenIdea}`);
+                }
+            }
+
+            requestAnimationFrame(animateSpin);
+        }
+
+        function addDateIdea(e) {
+            e.preventDefault();
+            const input = document.getElementById('date-idea-input');
+            const val = input.value.trim();
+            if (!val) return;
+            appData.dateIdeas.push(val);
+            input.value = '';
+            saveData();
+            drawWheel();
+            showToast('Opsi kencan ditambahkan ke roda!');
+        }
+
+        // --- 10. MODAL HELPERS & SCROLL REVEAL ---
+        function openModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function escapeHTML(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+
+        // --- INITIALIZATION ---
+        window.onload = function() {
+            setTheme(appData.theme || 'rose');
+            initParticles();
+            renderProfile();
+            updateCounter();
+            setInterval(updateCounter, 1000);
+            renderTimeline();
+            renderGallery();
+            renderLetters();
+            renderBucketList();
+            drawWheel();
+            initScrollReveal();
+        };
+    </script>
+</body>
+</html>
